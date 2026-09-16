@@ -194,7 +194,7 @@
           }
         }
       },
-      "13": {
+            "13": {
         "1": {
           "week-1": {
             title: "Pathfinding & Data Structures",
@@ -211,120 +211,25 @@
               { text: "Although effective for mapping an entire network, the method can prove highly #GAP# when searching for a route to one specific target node.", word: "inefficient", type: "adjective" },
               { text: "The core directive of the algorithm is to rigidly follow the shortest path from its unvisited list, regardless of the physical #GAP# to the final target.", word: "proximity", type: "noun" }
             ]
+          },
+          "week-2": {
+            title: "Dijkstra's Algorithm & A* Pathfinding",
+            subtitle: "Year 13 • Term 1 • Week 2",
+            sentences: [
+              { text: "Dijkstra's algorithm finds the #GAP# path between a starting node and all other nodes in a weighted graph.", word: "shortest", type: "adjective" },
+              { text: "Each edge in the graph has a #GAP# representing the cost of travelling between two connected nodes.", word: "weight", type: "noun" },
+              { text: "The algorithm maintains a set of #GAP# nodes whose shortest distance from the start has been determined.", word: "visited", type: "verb, past participle" },
+              { text: "During each iteration, the node with the smallest #GAP# distance is selected for exploration.", word: "tentative", type: "adjective" },
+              { text: "The A* algorithm improves upon Dijkstra's by using a #GAP# function to estimate the remaining distance to the target.", word: "heuristic", type: "noun" },
+              { text: "A common heuristic for A* is the #GAP# distance, which calculates the straight-line distance between two points on a grid.", word: "Euclidean", type: "adjective" },
+              { text: "Unlike Dijkstra's, which explores equally in all directions, A* is more #GAP# because the heuristic guides it toward the goal.", word: "efficient", type: "adjective" },
+              { text: "Both algorithms use a data structure called a #GAP# queue to prioritise nodes with the lowest cost.", word: "priority", type: "noun" },
+              { text: "In A*, the total cost of a node is calculated as the sum of the cost from the start plus the estimated #GAP# to the goal.", word: "distance", type: "noun" },
+              { text: "Dijkstra's algorithm is guaranteed to find the shortest path, but it can be #GAP# for very large graphs compared to A*.", word: "inefficient", type: "adjective" }
+            ]
           }
         }
-      }
-    };
-
-    const yearSelect = document.getElementById('year-select');
-    const termSelect = document.getElementById('term-select');
-    const weekSelect = document.getElementById('week-select');
-    const container = document.getElementById('worksheet-container');
-
-    function updateWeekDropdown() {
-      const year = yearSelect.value;
-      const term = termSelect.value;
-      weekSelect.innerHTML = '';
-      
-      if (worksheets[year] && worksheets[year][term]) {
-        const weeks = worksheets[year][term];
-        let i = 1;
-        for (const weekId in weeks) {
-          const option = document.createElement('option');
-          option.value = weekId;
-          option.textContent = `${i}. ${weeks[weekId].title}`;
-          weekSelect.appendChild(option);
-          i++;
-        }
-      }
-
-      if (weekSelect.options.length > 0) {
-        renderWorksheet(year, term, weekSelect.value);
-      } else {
-        const option = document.createElement('option');
-        option.textContent = "No lists available";
-        option.disabled = true;
-        weekSelect.appendChild(option);
-        container.innerHTML = '<div class="placeholder-msg">No worksheets available for this selection.</div>';
-      }
-    }
-
-    function renderWorksheet(year, term, weekId) {
-      const data = worksheets[year][term][weekId];
-      if (!data) return;
-
-      let html = `
-        <div class="container">
-          <div class="controls no-print">
-            <button class="btn btn-secondary" onclick="revealAll()">Reveal All Answers</button>
-            <button class="btn btn-secondary" onclick="hideAll()">Hide All</button>
-            <button class="btn btn-print" onclick="window.print()">Print Worksheet</button>
-          </div>
-
-          <header class="worksheet-header">
-            <h1 class="worksheet-title">${data.title}</h1>
-            <div class="header-bottom">
-              <p class="worksheet-subtitle">${data.subtitle} • Academic Vocabulary & Context Clues</p>
-              <div class="score-box">Score: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / 10</div>
-            </div>
-          </header>
-
-          <main class="worksheet-body">
-            <ol>
-      `;
-
-      let answerKeyHtml = '';
-
-      data.sentences.forEach((s, index) => {
-        const gapNum = index + 1;
-        const gapId = 'gap-' + gapNum;
-        const sentenceHtml = s.text.replace('#GAP#', `
-          <span class="cloze-gap" id="${gapId}">
-            <span class="blank-placeholder">[ ${gapNum}. ___________ ]</span>
-            <span class="answer-badge">${s.word}</span>
-            <button type="button" class="toggle-btn no-print" onclick="toggleGap('${gapId}')" title="Reveal/Hide">👁</button>
-          </span>
-        `);
-        
-        html += `<li>${sentenceHtml}</li>`;
-        answerKeyHtml += `<span><strong>${gapNum}.</strong> ${s.word} <em>(${s.type})</em></span>`;
-      });
-
-      html += `
-            </ol>
-          </main>
-          
-          <details class="answer-key-drawer no-print">
-            <summary>Click to view Answer Key & Word Classes</summary>
-            <div class="answer-key-grid">
-              ${answerKeyHtml}
-            </div>
-          </details>
-        </div>
-      `;
-
-      container.innerHTML = html;
-    }
-
-    yearSelect.addEventListener('change', updateWeekDropdown);
-    termSelect.addEventListener('change', updateWeekDropdown);
-    weekSelect.addEventListener('change', () => {
-      renderWorksheet(yearSelect.value, termSelect.value, weekSelect.value);
-    });
-
-    // Helper functions for UI
-    window.toggleGap = function(id) {
-      const gap = document.getElementById(id);
-      if (gap) gap.classList.toggle('revealed');
-    };
-
-    window.revealAll = function() {
-      document.querySelectorAll('.cloze-gap').forEach(gap => gap.classList.add('revealed'));
-    };
-
-    window.hideAll = function() {
-      document.querySelectorAll('.cloze-gap').forEach(gap => gap.classList.remove('revealed'));
-    };
+      },;
 
     // Initial load: force defaults to prevent browser cache from showing empty combinations
     yearSelect.value = "13";
